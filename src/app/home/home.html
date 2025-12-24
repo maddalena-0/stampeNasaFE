@@ -1,0 +1,47 @@
+<header class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>{{ nomeAzienda }}</h1>
+    <p>Esplora il nostro universo di stampe ufficiali NASA.</p>
+    <a href="#prodotti" class="btn btn-primary">Scopri i Prodotti</a>
+  </div>
+</header>
+
+
+  <!-- Prodotti disponibili -->
+  <main>
+    <section class="container page-section" id="prodotti">
+      <h2 class="section-title">Le Nostre Stampe</h2>
+      
+      <div class="prodotti-container">
+        <app-card-prodotto 
+          [listaProdotti]="prodottiDisponibili" 
+          [ruolo]="'CLIENTE'"
+          (ordina)="aggiungiAlCarrello($event)"> 
+        </app-card-prodotto>
+      </div>
+    </section>
+
+  <!-- Punti di forza -->
+  <section class="page-section">
+    <div class="container">
+      <h2 class="section-title">Perché Scegliere Noi</h2>
+      <div class="punti-grid">
+        @for(punto of puntiDiForza; track punto.titolo) {
+          <div class="card-punto">
+            <i [class]="punto.icona"></i>
+            <h4>{{ punto.titolo }}</h4>
+            <p>{{ punto.descrizione }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2025 {{ nomeAzienda }}. Tutti i diritti riservati.</p>
+    <p>Via Kennedy 11, Houston, TX (o Marte, quando sarà possibile)</p>
+  </div>
+</footer>

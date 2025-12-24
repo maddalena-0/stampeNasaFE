@@ -1,0 +1,16 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    height: 100vh; /* L'app occupa il 100% dell'altezza della finestra */
+    overflow-y: hidden; /* Il componente radice NON deve scrollare */
+  }
+  
+  app-header {
+    flex-shrink: 0; /* L'header mantiene la sua altezza */
+  }
+  
+  .content-wrapper {
+    flex-grow: 1; /* Occupa tutto lo spazio verticale rimanente */
+    overflow-y: auto; /* Aggiunge lo scroll QUI, solo se la pagina è lunga (es. Home) */
+    display: block; /* Necessario per il corretto layout */
+  }

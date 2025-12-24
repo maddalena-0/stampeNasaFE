@@ -1,0 +1,55 @@
+<div class="cliente-dashboard">
+    <h1>Area Cliente</h1>
+  
+    <div *ngIf="errore" class="error">{{ errore }}</div>
+  
+    <h2>Prodotti disponibili</h2>
+    <app-card-prodotto
+      [listaProdotti]="prodotti"
+      ruolo="CLIENTE"
+      (ordina)="creaOrdine($event)">
+    </app-card-prodotto>
+    <div class="cliente-dashboard">
+      <h1>Area Cliente</h1>
+    
+      <div *ngIf="errore" class="error">{{ errore }}</div>
+    
+      <h2>Prodotti disponibili</h2>
+      <app-card-prodotto
+        [listaProdotti]="prodotti"
+        ruolo="CLIENTE"
+        (ordina)="creaOrdine($event)">
+      </app-card-prodotto>
+    
+      <h2>Ordini</h2>
+      
+        @if (ordini.length > 0) {
+          @for (ordine of ordini; track ordine.idStorico) {
+            <div class="card-ordine">
+              <p>
+                Ordine #{{ ordine.idOrdine }} - 
+                Prodotto: {{ ordine.prodotto.nome }} - 
+                Stato: {{ ordine.idStorico.status }} 
+                
+                <button class="btn-admin">Modifica Stato</button>
+              </p>
+            </div>
+          }
+        } @else {
+          <p>Nessun ordine presente</p>
+        }
+      <ng-template #noOrdini>
+        <p>Non hai ordini</p>
+      </ng-template>
+    
+      <div *ngIf="ordineSelezionato" class="ordine-dettaglio">
+        <h3>Dettagli ordine #{{ ordineSelezionato.idOrdine }}</h3>
+        <p>Prodotto: {{ ordineSelezionato.prodotto.nome }}</p>
+       
+        <p>Stato: {{ ordineSelezionato.status }}</p>
+      </div>
+    </div>
+    
+  
+    
+  </div>

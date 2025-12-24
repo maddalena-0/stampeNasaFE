@@ -1,0 +1,32 @@
+
+  @for (prodotto of listaProdotti; track prodotto.idProdotto) {
+  <div class="card-container"> 
+    <img [src]="getSafeImageUrl(prodotto.imgUrl)" 
+         class="card-image" 
+         alt="{{ prodotto.nome }}">
+
+    <div class="card-prodotto-content">
+      <h4>{{ prodotto.nome }}</h4>
+      <p class="descrizione">{{ prodotto.descrizione }}</p>
+      <p class="prezzo-testo">A partire da <strong>€{{ prodotto.prezzo }}</strong></p>
+
+      <div class="azioni">
+        @if (ruolo === 'CLIENTE') {
+          <button class="btn-ordina" (click)="ordinaProdotto(prodotto.idProdotto)">Ordina</button>
+       
+        }
+        @if (ruolo === 'ADMIN') {
+          <button class="btn-modifica" (click)="modificaProdotto(prodotto.idProdotto)">Modifica</button>
+          <button class="btn-cancella" (click)="cancellaProdotto(prodotto.idProdotto)">Cancella</button>
+        }
+      </div>
+    </div>
+  </div>
+}
+
+@if (listaProdotti.length === 0) {
+  <div class="no-prodotti">
+    <p>Nessun prodotto disponibile al momento.</p>
+  </div>
+}
+

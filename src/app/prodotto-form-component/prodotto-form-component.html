@@ -1,0 +1,40 @@
+<div class="prodotto-form-container">
+    <h3>{{ titoloForm }}</h3>
+    
+    <form [formGroup]="prodottoForm" (ngSubmit)="onSubmit()">
+        
+        <div class="form-group">
+            <label for="nome">Nome Prodotto:</label>
+            <input id="nome" type="text" formControlName="nome" class="form-control" />
+            <div *ngIf="prodottoForm.get('nome')?.invalid && prodottoForm.get('nome')?.touched" class="error-message">
+                Il nome è obbligatorio.
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="descrizione">Descrizione:</label>
+            <textarea id="descrizione" formControlName="descrizione" class="form-control"></textarea>
+            <div *ngIf="prodottoForm.get('descrizione')?.invalid && prodottoForm.get('descrizione')?.touched" class="error-message">
+                La descrizione è obbligatoria.
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="prezzo">Prezzo (€):</label>
+            <input id="prezzo" type="number" formControlName="prezzo" class="form-control" />
+            <div *ngIf="prodottoForm.get('prezzo')?.invalid && prodottoForm.get('prezzo')?.touched" class="error-message">
+                Il prezzo è obbligatorio e deve essere positivo.
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="immagineUrl">URL Immagine (Opzionale):</label>
+            <input id="immagineUrl" type="url" formControlName="immagineUrl" class="form-control" />
+        </div>
+
+        <button type="submit" [disabled]="prodottoForm.invalid || isLoading" class="btn-submit">
+            <span *ngIf="isLoading">Salvataggio...</span>
+            <span *ngIf="!isLoading">Salva Prodotto</span>
+        </button>
+    </form>
+</div>

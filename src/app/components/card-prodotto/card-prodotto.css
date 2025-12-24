@@ -1,0 +1,86 @@
+
+.azioni {
+  margin-top: auto; /* Spinge i bottoni sempre in fondo alla card */
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.azioni button {
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.azioni button:hover {
+  opacity: 0.8;
+}
+/* Layout del componente */
+:host {
+  display: block;
+}
+
+.card-container {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12); /* Ombra più profonda per oggetti grandi */
+  transition: transform 0.3s ease;
+  
+  /* 🔥 DIMENSIONI MAGGIORATE */
+  width: 100%;
+  max-width: 650px;   /* Più largo di prima (era 320) */
+  height: 800px;      /* Più alto (era 580) */
+  
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+}
+
+.card-image {
+  width: 100%;
+  height: 500px;      /* Immagine enorme, effetto poster premium */
+  object-fit: cover;
+  display: block;
+}
+
+.card-prodotto-content {
+  padding: 20px;
+  text-align: center;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around; /* Distribuisce meglio lo spazio */
+}
+
+.card-prodotto-content h4 {
+  font-size: 1.4rem;  /* Titolo più grande per card più grande */
+  font-weight: 700;
+  margin: 0;
+}
+
+.prezzo-testo {
+  font-size: 1.2rem;
+  color: #007bff;
+  font-weight: 800;
+}
+
+.prezzo-testo {
+  font-weight: bold;
+  color: #007bff;
+  margin: 5px 0;
+}
+
+.btn-ordina {
+  background: #222;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+}

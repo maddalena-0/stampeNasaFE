@@ -1,0 +1,194 @@
+:host {
+    display: block;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif,
+      'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+    color: #333;
+    background-color: #f4f7f9;
+    --primary-color: #0056b3;
+    --secondary-color: #007bff;
+    --section-light: #ffffff;
+    --section-dark: #f8f9fad5; 
+    --dark-gray: #343a40;
+    --text-color: #495057;
+  }
+  
+  .page-section {
+    padding: 4rem 1rem;
+  }
+  
+  main > .page-section:nth-of-type(odd) {
+    background-color: var(--section-light);
+  }
+  
+  main > .page-section:nth-of-type(even) {
+    background-color: var(--section-dark);
+  }
+  
+  
+  .hero {
+    position: relative;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background: url('https://i.etsystatic.com/31436889/r/il/f02da9/6385488386/il_1588xN.6385488386_8r6r.jpg') no-repeat center
+      center/cover;
+  }
+  
+  .hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+  }
+  
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+  }
+  .hero p {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem; 
+  }
+  
+  .section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-top: 0;
+    margin-bottom: 3rem;
+    font-weight: 600;
+    color: var(--dark-gray);
+  }
+  
+  .card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  }
+  
+  .offerta-speciale {
+    background-color: #e9f5ff;
+    border-left: 5px solid var(--secondary-color);
+    text-align: center;
+    margin-top: -6rem;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .servizi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+  .card-servizio {
+    text-align: center;
+  }
+  .icona-servizio {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+  }
+  
+  .punti-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+  .card-punto {
+    text-align: center;
+    background: transparent;
+    box-shadow: none;
+  }
+  .card-punto i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+  }
+  .card-punto h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .auto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+  .card-auto img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px 12px 0 0;
+  }
+  .card-auto-content {
+    padding: 1rem 1.5rem;
+  }
+  
+  .btn {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 0.8rem 1.8rem;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 1rem;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
+  }
+  .btn:hover {
+    background-color: var(--primary-color);
+    transform: scale(1.05);
+  }
+  .btn-primary {
+    background-color: white;
+    color: var(--primary-color);
+  }
+  .btn-primary:hover {
+    background-color: #eee;
+    color: var(--primary-color);
+  }
+  
+  .site-footer {
+    background-color: var(--dark-gray);
+    color: #a8dd21;
+    text-align: center;
+    padding: 2rem 0;
+  }
+  /* --- SEZIONE GRIGLIA PRODOTTI --- */
+  .prodotti-container {
+    display: grid;
+    /* Aumentiamo il minimo a 380px per farle stare comode */
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); 
+    gap: 50px; /* Più spazio tra un quadro e l'altro */
+    padding: 50px;
+    max-width: 2000px; /* Permette alla griglia di allargarsi di più */
+    margin: 0 auto;
+  }
+
+/* Assicuriamoci che il componente card non rompa il layout */
+app-card-prodotto {
+  width: 100%;
+}

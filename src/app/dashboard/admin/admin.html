@@ -1,0 +1,71 @@
+<div class="admin-dashboard-container">
+  <header class="admin-header">
+    <h1>Dashboard Amministratore</h1>
+    <p>Gestione catalogo e ordini NASA</p>
+    
+    @if (errore) {
+      <div class="error-banner">{{ errore }}</div>
+    }
+
+    @if (!isFormVisibile) {
+      <button (click)="apriFormAggiunta()" class="btn-primary-add">
+          <i class="fas fa-plus"></i> Aggiungi Nuovo Poster
+      </button>
+    }
+  </header>
+
+  <main class="admin-content">
+    
+    @if (isFormVisibile) {
+      <section class="form-section card">
+        <div class="form-header">
+          <h2>{{ prodottoSelezionato ? 'Modifica Poster' : 'Nuovo Poster Spaziale' }}</h2>
+          <button class="btn-close" (click)="isFormVisibile = false; prodottoSelezionato = null">×</button>
+        </div>
+        
+        <app-prodotto-form 
+            [prodottoPerModifica]="prodottoSelezionato"
+            (operazioneCompletata)="handleOperazioneCompletata($event)">
+        </app-prodotto-form>
+      </section>
+    }
+
+    @if (!isFormVisibile) {
+      
+      <section class="prodotti-section">
+        <h2 class="section-subtitle">Prodotti in Catalogo</h2>
+        <app-card-prodotto
+          [listaProdotti]="prodotti"
+          [ruolo]="'ADMIN'"
+          (modifica)="modificaProdotto($event)"
+          (cancella)="cancellaProdotto($event)">
+        </app-card-prodotto>
+      </section>
+
+      <hr class="separator">
+
+      <section class="ordini-section">
+        <h2 class="section-subtitle">Ordini Ricevuti</h2>
+        @if (ordini.length > 0) {
+          <div class="ordini-grid">
+            @for (ordine of ordini; track ordine.idStorico) { 
+              <div class="card-ordine">
+                <div class="ordine-info">
+                  <strong>ID Ordine: #{{ ordine.ordine.idOrdine }}</strong>
+                  <span>Prodotto: {{ ordine.prodotto.nome }}</span>
+                  <span class="ordine-prezzo">Totale: €{{ ordine.ordine.totale }}</span>
+                </div>
+              </div>
+            }
+          </div>
+        } @else {
+          <div class="empty-state">
+            <i class="fas fa-box-open"></i>
+            <p>Al momento non sono presenti ordini nel sistema.</p>
+            <span>I nuovi ordini appariranno qui automaticamente.</span>
+          </div>
+        }
+      </section>
+    }
+  </main>
+</div>

@@ -1,0 +1,37 @@
+<div class="auth-container">
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <h2>Accedi</h2>
+  
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" class="form-control" />
+        @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+        <div class="error-message">Inserisci un'email valida.</div>
+        }
+      </div>
+  
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" class="form-control" />
+        @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+        <div class="error-message">La password deve contenere almeno 6 caratteri.</div>
+        }
+      </div>
+  
+      @if (errorMessage) {
+      <div class="server-error-message">{{ errorMessage }}</div>
+      }
+  
+      <button type="submit" [disabled]="loginForm.invalid || isLoading" class="btn-submit">
+        @if (isLoading) {
+        <span>Caricamento...</span>
+        } @else {
+        <span>Accedi</span>
+        }
+      </button>
+  
+      <p class="auth-switch">Non hai un account? <a routerLink="/registrazione">Registrati</a></p>
+    </form>
+  
+  </div>
+  

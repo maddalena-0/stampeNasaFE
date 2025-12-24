@@ -1,0 +1,53 @@
+<nav class="main-header">
+
+    <!-- Sezione sinistra dell'header: logo e link alla home -->
+    <div class="header-left">
+      <a routerLink="/" class="logo">{{nomeAzienda }}</a>
+    </div>
+  
+    <!-- Controlla se l'utente è autenticato -->
+    @if (isAuthenticated) {
+  
+      <!-- Menu visibile solo agli utenti loggati -->
+      <div class="user-menu">
+  
+        <!-- Bottone per aprire/chiudere il dropdown del profilo -->
+        <button (click)="toggleDropdown()" class="user-icon-button">
+          <i class="bi bi-person-circle"></i>
+        </button>
+  
+        <!-- Mostra il menu a tendina solo se è aperto -->
+        @if (isDropdownOpen) {
+          <div class="dropdown-menu">
+  
+            <!-- Scelta del contenuto del menu in base al ruolo dell’utente -->
+            @switch (userRole) {
+  
+              @case ('admin') {
+                <a routerLink="/admin" class="dropdown-item">Pannello Admin</a>
+              }
+  
+              @case ('cliente') {
+                <a routerLink="/cliente" class="dropdown-item">Area Cliente</a>
+              }
+  
+             
+            }
+  
+            <!-- Pulsante di logout -->
+            <a (click)="logout()" class="dropdown-item dropdown-item-logout">Logout</a>
+          </div>
+        }
+      </div>
+  
+    } @else {
+  
+      <!-- Menu visibile solo agli utenti NON loggati -->
+      <div class="header-right">
+        <a routerLink="/registrazione" class="nav-link">Registrati</a>
+        <a routerLink="/login" class="nav-link btn-login">Login</a>
+      </div>
+  
+    }
+  
+  </nav>
