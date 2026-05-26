@@ -1,64 +1,55 @@
-// src/app/service/carrello.service.ts
-
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
-// Importa Prodotto se lo usi per tipizzare gli item del carrello
-// import { Prodotto } from '../models/Prodotto'; 
+import { BehaviorSubject } from 'rxjs';
+import { Prodotto } from '../models/Prodotto';
 
-@Injectable({
-  // 'root' significa che il servizio è disponibile in tutta l'applicazione
-  providedIn: 'root' 
-})
+export interface CarrelloItem {
+  prodotto: Prodotto;
+  quantita: number;
+}
+
+@Injectable({ providedIn: 'root' })
 export class CarrelloService {
-  
-  // 🔥 URL del tuo backend per le API del carrello. 
-  // Assicurati che il tuo Controller Carrello in Spring Boot usi questo path.
-  private apiUrl = 'http://localhost:8080/api/carrello'; 
+  private _items = new BehaviorSubject<CarrelloItem[]>([]);
+  items$ = this._items.asObservable();
 
-  constructor(private http: HttpClient) { }
-
-  /**
-   * Aggiunge un prodotto al carrello dell'utente (richiede token).
-   * @param idProdotto L'ID del prodotto da aggiungere.
-   * @param quantita La quantità da aggiungere (default 1).
-   */
-  aggiungiProdotto(idProdotto: number, quantita: number = 1): Observable<any> {
-    
-    // Il backend Spring Boot si aspetta probabilmente un oggetto JSON con questi dati
-    const payload = { 
-      idProdotto: idProdotto, 
-      quantita: quantita 
-    };
-
-    // 🔥 IMPORTANTE: Questa richiesta POST dovrà essere inviata con il JWT Token 
-    // nell'header 'Authorization' per identificare l'utente.
-    // Assicurati di usare un Interceptor in Angular per aggiungere il token a tutte le richieste protette.
-    
-    // Supponiamo che l'endpoint sia POST /api/carrello/aggiungi
-    return this.http.post(`${this.apiUrl}/aggiungi`, payload)
-      .pipe(
-        // Gestione di base degli errori
-        catchError(error => {
-          console.error('Errore durante l\'aggiunta al carrello:', error);
-          // Rilancia l'errore per gestirlo nel componente (es. HomeComponent)
-          return throwError(() => new Error('Impossibile aggiungere il prodotto al carrello.'));
-        })
-      );
+  aggiungi(prodotto: Prodotto): void {
+    const current = this._items.getValue();
+    const idx = current.findIndex(i => i.prodotto.idProdotto === prodotto.idProdotto);
+    if (idx >= 0) {
+      const updated = [...current];
+      updated[idx] = { ...updated[idx], quantita: updated[idx].quantita + 1 };
+      this._items.next(updated);
+    } else {
+      this._items.next([...current, { prodotto, quantita: 1 }]);
+    }
   }
 
-  // --- Altri metodi utili che aggiungerai in futuro ---
+  decrementa(idProdotto: number): void {
+    const current = this._items.getValue();
+    const idx = current.findIndex(i => i.prodotto.idProdotto === idProdotto);
+    if (idx < 0) return;
+    if (current[idx].quantita === 1) {
+      this.rimuovi(idProdotto);
+    } else {
+      const updated = [...current];
+      updated[idx] = { ...updated[idx], quantita: updated[idx].quantita - 1 };
+      this._items.next(updated);
+    }
+  }
 
-  // getCarrello(): Observable<CarrelloItem[]> {
-  //   return this.http.get<CarrelloItem[]>(this.apiUrl);
-  // }
-  
-  // rimuoviProdotto(idProdotto: number): Observable<any> {
-  //   return this.http.delete(`${this.apiUrl}/rimuovi/${idProdotto}`);
-  // }
-  
-  // finalizzaOrdine(): Observable<any> {
-  //   return this.http.post(`${this.apiUrl}/checkout`, {});
-  // }
+  rimuovi(idProdotto: number): void {
+    this._items.next(this._items.getValue().filter(i => i.prodotto.idProdotto !== idProdotto));
+  }
+
+  svuota(): void {
+    this._items.next([]);
+  }
+
+  get totale(): number {
+    return this._items.getValue().reduce((sum, i) => sum + i.prodotto.prezzo * i.quantita, 0);
+  }
+
+  get count(): number {
+    return this._items.getValue().reduce((sum, i) => sum + i.quantita, 0);
+  }
 }

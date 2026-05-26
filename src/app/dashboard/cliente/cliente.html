@@ -1,55 +1,102 @@
-<div class="cliente-dashboard">
-    <h1>Area Cliente</h1>
-  
-    <div *ngIf="errore" class="error">{{ errore }}</div>
-  
-    <h2>Prodotti disponibili</h2>
-    <app-card-prodotto
-      [listaProdotti]="prodotti"
-      ruolo="CLIENTE"
-      (ordina)="creaOrdine($event)">
-    </app-card-prodotto>
-    <div class="cliente-dashboard">
-      <h1>Area Cliente</h1>
-    
-      <div *ngIf="errore" class="error">{{ errore }}</div>
-    
-      <h2>Prodotti disponibili</h2>
+<div class="cliente-page">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <span class="brand-icon">🚀</span>
+      <span class="brand-name">NASA Space Prints</span>
+    </div>
+    <div class="navbar-actions">
+      <button type="button" class="btn-carrello" (click)="toggleCarrello()">
+        <span class="carrello-icon">🛒</span>
+        <span>Carrello</span>
+        @if (itemCount > 0) {
+          <span class="badge">{{ itemCount }}</span>
+        }
+      </button>
+      <button type="button" class="btn-logout" (click)="logout()">Esci</button>
+    </div>
+  </nav>
+
+  <!-- MESSAGGI -->
+  @if (errore) {
+    <div class="alert alert-error">{{ errore }}</div>
+  }
+  @if (messaggioSuccesso) {
+    <div class="alert alert-success">{{ messaggioSuccesso }}</div>
+  }
+
+  <!-- LAYOUT PRINCIPALE -->
+  <div class="layout" [class.with-carrello]="carrelloAperto">
+
+    <!-- GRIGLIA PRODOTTI -->
+    <main class="prodotti-area">
+      <div class="prodotti-header">
+        <h2>Le Nostre Stampe</h2>
+        <p class="prodotti-subtitle">Seleziona i prodotti e aggiungili al carrello</p>
+      </div>
       <app-card-prodotto
         [listaProdotti]="prodotti"
-        ruolo="CLIENTE"
-        (ordina)="creaOrdine($event)">
+        [ruolo]="'CLIENTE'"
+        [btnLabel]="'Aggiungi al Carrello'"
+        (ordina)="aggiungiAlCarrello($event)">
       </app-card-prodotto>
-    
-      <h2>Ordini</h2>
-      
-        @if (ordini.length > 0) {
-          @for (ordine of ordini; track ordine.idStorico) {
-            <div class="card-ordine">
-              <p>
-                Ordine #{{ ordine.idOrdine }} - 
-                Prodotto: {{ ordine.prodotto.nome }} - 
-                Stato: {{ ordine.idStorico.status }} 
-                
-                <button class="btn-admin">Modifica Stato</button>
-              </p>
+    </main>
+
+    <!-- PANNELLO CARRELLO -->
+    @if (carrelloAperto) {
+      <aside class="carrello-panel">
+        <div class="carrello-header">
+          <h3>🛒 Il tuo Carrello</h3>
+          <button type="button" class="btn-close" (click)="toggleCarrello()">✕</button>
+        </div>
+
+        <div class="carrello-body">
+          @if (carrelloItems.length === 0) {
+            <div class="carrello-vuoto">
+              <p>Il carrello è vuoto.</p>
+              <p class="carrello-vuoto-hint">Aggiungi qualche stampa!</p>
             </div>
+          } @else {
+            <ul class="carrello-lista">
+              @for (item of carrelloItems; track item.prodotto.idProdotto) {
+                <li class="carrello-item">
+                  <img [src]="item.prodotto.imgUrl" [alt]="item.prodotto.nome" [title]="item.prodotto.nome" class="carrello-img" />
+                  <div class="carrello-info">
+                    <p class="item-nome">{{ item.prodotto.nome }}</p>
+                    <p class="item-prezzo-unit">€{{ item.prodotto.prezzo }} / pz</p>
+                    <div class="qty-controls">
+                      <button type="button" class="qty-btn" (click)="decrementa(item.prodotto.idProdotto)">−</button>
+                      <span class="qty-value">{{ item.quantita }}</span>
+                      <button type="button" class="qty-btn" (click)="incrementa(item.prodotto.idProdotto)">+</button>
+                    </div>
+                  </div>
+                  <div class="item-destra">
+                    <p class="item-subtotale">€{{ item.prodotto.prezzo * item.quantita }}</p>
+                    <button type="button" class="btn-rimuovi" (click)="rimuovi(item.prodotto.idProdotto)" title="Rimuovi">🗑</button>
+                  </div>
+                </li>
+              }
+            </ul>
           }
-        } @else {
-          <p>Nessun ordine presente</p>
+        </div>
+
+        @if (carrelloItems.length > 0) {
+          <div class="carrello-footer">
+            <div class="totale-row">
+              <span>Totale</span>
+              <strong class="totale-importo">€{{ totale }}</strong>
+            </div>
+            <button type="button" class="btn-finalizza" [disabled]="isOrdinando" (click)="finalizzaOrdine()">
+              @if (isOrdinando) {
+                <span>Invio in corso...</span>
+              } @else {
+                <span>Finalizza Ordine</span>
+              }
+            </button>
+          </div>
         }
-      <ng-template #noOrdini>
-        <p>Non hai ordini</p>
-      </ng-template>
-    
-      <div *ngIf="ordineSelezionato" class="ordine-dettaglio">
-        <h3>Dettagli ordine #{{ ordineSelezionato.idOrdine }}</h3>
-        <p>Prodotto: {{ ordineSelezionato.prodotto.nome }}</p>
-       
-        <p>Stato: {{ ordineSelezionato.status }}</p>
-      </div>
-    </div>
-    
-  
-    
+      </aside>
+    }
   </div>
+</div>

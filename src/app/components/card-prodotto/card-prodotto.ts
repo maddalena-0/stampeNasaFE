@@ -10,8 +10,9 @@ import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
   styleUrls: ['./card-prodotto.css'],
 })
 export class CardProdotto implements OnInit {
-  @Input() listaProdotti: Prodotto[] = []; // lista di prodotti da mostrare
-  @Input() ruolo: 'ADMIN' | 'CLIENTE' = 'CLIENTE'; // ruolo per mostrare azioni specifiche
+  @Input() listaProdotti: Prodotto[] = [];
+  @Input() ruolo: 'ADMIN' | 'CLIENTE' = 'CLIENTE';
+  @Input() btnLabel: string = 'Ordina';
 
   @Output() ordina = new EventEmitter<number>();
   @Output() modifica = new EventEmitter<number>();

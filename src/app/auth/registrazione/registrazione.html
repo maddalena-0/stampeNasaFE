@@ -5,7 +5,7 @@
       <div class="form-group">
         <label for="name">Nome</label>
         <input id="name" type="text" formControlName="nome" class="form-control" />
-      @if (registerForm.get('name')?.invalid && registerForm.get('name')?.touched) {
+      @if (registerForm.get('nome')?.invalid && registerForm.get('nome')?.touched) {
           <div class="error-message">Il nome è obbligatorio.</div>
       } 
       </div>

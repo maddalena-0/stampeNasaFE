@@ -46,22 +46,29 @@ export class Login {
     const { email, password } = this.loginForm.value;
   
     this.authService.login({ email, password }).subscribe({
-      // La sintassi corretta per next/error all'interno di .subscribe({})
       next: (res) => {
-        // 1. Salva il vero JWT nella chiave 'token'
-        localStorage.setItem('token', res.token);
-        // 2. Salva il ruolo restituito dal backend usando res.ruolo
-        localStorage.setItem('role', res.ruolo); // <--- Usa 'res.ruolo' (correzione nome proprietà)
-        // 3. Navigazione 
-        if (res.ruolo === 'ADMIN') { // <--- Usa 'res.ruolo'
+        const token = res.token ?? '';
+        const rawRole = res.ruolo ?? res.role ?? '';
+        const role = rawRole.toUpperCase();
+
+        if (!token || !role) {
+          console.error('Login fallito: risposta non valida', res);
+          this.errorMessage = 'Impossibile completare il login';
+          this.isLoading = false;
+          return;
+        }
+
+        localStorage.setItem('token', token);
+        localStorage.setItem('role', role);
+
+        if (role === 'ADMIN') {
           this.router.navigate(['/areaAdmin']);
         } else {
           this.router.navigate(['/areaCliente']);
         }
       },
-      error: (err: any) => { // <--- Tipizzazione corretta per TypeScript rigoroso
-        // Corretto console.console.error in console.error
-        console.error('Login fallito. Dettagli errore:', err); 
+      error: (err: any) => {
+        console.error('Login fallito. Dettagli errore:', err);
         this.errorMessage = 'Credenziali non valide';
         this.isLoading = false;
       }

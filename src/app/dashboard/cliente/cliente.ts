@@ -1,70 +1,108 @@
 import { Component, OnInit } from '@angular/core';
-import { ClienteService } from './clienteService';
-import { Prodotto } from '../../models/Prodotto';
-import { Ordine } from '../../models/Ordine';
-import { CardProdotto } from '../../components/card-prodotto/card-prodotto';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { forkJoin } from 'rxjs';
+import { ProdottoService } from '../../service/prodotto.service';
+import { CarrelloService, CarrelloItem } from '../../service/carrelloService';
+import { ClienteService } from './clienteService';
+import { AuthService } from '../../auth/auth-service';
+import { CardProdotto } from '../../components/card-prodotto/card-prodotto';
+import { Prodotto } from '../../models/Prodotto';
 
 @Component({
   selector: 'app-cliente',
-  standalone: true, 
+  standalone: true,
   templateUrl: './cliente.html',
   styleUrls: ['./cliente.css'],
-  imports:[CardProdotto, CommonModule]
+  imports: [CommonModule, CardProdotto]
 })
 export class Cliente implements OnInit {
   prodotti: Prodotto[] = [];
-  ordini: Ordine[] = [];
+  carrelloItems: CarrelloItem[] = [];
+  carrelloAperto = false;
   errore = '';
-  ordineSelezionato: Ordine | null = null;
+  messaggioSuccesso = '';
+  isOrdinando = false;
 
-  constructor(private clienteService: ClienteService) {}
+  constructor(
+    private prodottoService: ProdottoService,
+    private carrelloService: CarrelloService,
+    private clienteService: ClienteService,
+    private authService: AuthService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
-    this.caricaProdotti();
-    this.caricaOrdini();
-  }
-
-  caricaProdotti(): void {
-    this.clienteService.elencaProdotti().subscribe({
-      next: (res: Prodotto[]) => this.prodotti = res,
+    this.prodottoService.getProdottiDisponibili().subscribe({
+      next: (data) => this.prodotti = data,
       error: () => this.errore = 'Errore nel caricamento dei prodotti'
     });
+
+    this.carrelloService.items$.subscribe(items => {
+      this.carrelloItems = items;
+    });
   }
 
-  creaOrdine(prodottoId: number): void {
-    const body = { quantità: 1 };
-    this.clienteService.creaOrdine(prodottoId, body).subscribe({
+  get totale(): number {
+    return this.carrelloService.totale;
+  }
+
+  get itemCount(): number {
+    return this.carrelloService.count;
+  }
+
+  aggiungiAlCarrello(idProdotto: number): void {
+    const prodotto = this.prodotti.find(p => p.idProdotto === idProdotto);
+    if (prodotto) {
+      this.carrelloService.aggiungi(prodotto);
+      this.carrelloAperto = true;
+    }
+  }
+
+  incrementa(idProdotto: number): void {
+    const prodotto = this.prodotti.find(p => p.idProdotto === idProdotto);
+    if (prodotto) this.carrelloService.aggiungi(prodotto);
+  }
+
+  decrementa(idProdotto: number): void {
+    this.carrelloService.decrementa(idProdotto);
+  }
+
+  rimuovi(idProdotto: number): void {
+    this.carrelloService.rimuovi(idProdotto);
+  }
+
+  toggleCarrello(): void {
+    this.carrelloAperto = !this.carrelloAperto;
+  }
+
+  finalizzaOrdine(): void {
+    if (this.carrelloItems.length === 0 || this.isOrdinando) return;
+    this.isOrdinando = true;
+    this.errore = '';
+
+    const richieste = this.carrelloItems.map(item =>
+      this.clienteService.creaOrdine(item.prodotto.idProdotto, { quantita: item.quantita })
+    );
+
+    forkJoin(richieste).subscribe({
       next: () => {
-        alert('Ordine creato con successo!');
-        this.caricaOrdini();
+        this.messaggioSuccesso = 'Ordine effettuato con successo!';
+        this.carrelloService.svuota();
+        this.carrelloAperto = false;
+        this.isOrdinando = false;
+        setTimeout(() => this.messaggioSuccesso = '', 4000);
       },
-      error: () => this.errore = 'Errore nella creazione dell’ordine'
+      error: () => {
+        this.errore = 'Errore nella creazione dell\'ordine. Riprova.';
+        this.isOrdinando = false;
+      }
     });
   }
 
-  annullaOrdine(ordineId: number): void {
-    this.clienteService.annullaOrdine(ordineId).subscribe({
-      next: () => {
-        alert('Ordine annullato con successo!');
-        this.caricaOrdini();
-      },
-      error: () => this.errore = 'Errore nell’annullamento dell’ordine'
-    });
-  }
-
-  dettaglioOrdine(ordineId: number): void {
-    this.clienteService.dettaglioOrdine(ordineId).subscribe({
-      next: (res: Ordine) => this.ordineSelezionato = res,
-      error: () => this.errore = 'Errore nel recupero del dettaglio ordine'
-    });
-  }
-
-  caricaOrdini(): void {
-    // const userId = Number(localStorage.getItem('userId'));
-    this.clienteService.elencaOrdini().subscribe({
-      next: (res: Ordine[]) => this.ordini = res,
-      error: () => this.errore = 'Errore nel caricamento degli ordini'
-    });
+  logout(): void {
+    this.authService.logout();
+    this.carrelloService.svuota();
+    this.router.navigate(['/login']);
   }
 }

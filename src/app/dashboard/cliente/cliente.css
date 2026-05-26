@@ -1,0 +1,338 @@
+/* ── PAGINA ── */
+.cliente-page {
+  min-height: 100vh;
+  background: #0a0a1a;
+  color: #e0e0e0;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── NAVBAR ── */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 64px;
+  background: #0d0d2b;
+  border-bottom: 1px solid #1e1e4a;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #a78bfa;
+  letter-spacing: 0.03em;
+}
+
+.brand-icon { font-size: 1.4rem; }
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.btn-carrello {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #1e1e4a;
+  color: #e0e0e0;
+  border: 1px solid #3b3b7a;
+  border-radius: 8px;
+  padding: 0.45rem 1rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+}
+.btn-carrello:hover { background: #2a2a6a; }
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #a78bfa;
+  color: #fff;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-logout {
+  background: transparent;
+  border: 1px solid #555;
+  color: #aaa;
+  border-radius: 8px;
+  padding: 0.45rem 1rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+.btn-logout:hover { border-color: #a78bfa; color: #a78bfa; }
+
+/* ── ALERT ── */
+.alert {
+  margin: 1rem 2rem 0;
+  padding: 0.8rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+.alert-error   { background: #3b0a0a; border: 1px solid #7f1d1d; color: #fca5a5; }
+.alert-success { background: #052e16; border: 1px solid #166534; color: #86efac; }
+
+/* ── LAYOUT ── */
+.layout {
+  display: flex;
+  flex: 1;
+  transition: all 0.3s ease;
+}
+
+/* ── AREA PRODOTTI ── */
+.prodotti-area {
+  flex: 1;
+  padding: 2rem;
+  min-width: 0;
+}
+
+.prodotti-header {
+  margin-bottom: 1.5rem;
+}
+
+.prodotti-header h2 {
+  font-size: 1.6rem;
+  color: #a78bfa;
+  margin: 0 0 0.3rem;
+}
+
+.prodotti-subtitle {
+  color: #888;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* ── PANNELLO CARRELLO ── */
+.carrello-panel {
+  width: 380px;
+  min-width: 340px;
+  background: #0d0d2b;
+  border-left: 1px solid #1e1e4a;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+  overflow: hidden;
+}
+
+.carrello-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid #1e1e4a;
+}
+
+.carrello-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #c4b5fd;
+}
+
+.btn-close {
+  background: transparent;
+  border: none;
+  color: #888;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  transition: color 0.2s;
+}
+.btn-close:hover { color: #e0e0e0; }
+
+.carrello-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.2rem;
+}
+
+.carrello-vuoto {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #666;
+}
+.carrello-vuoto-hint { font-size: 0.85rem; margin-top: 0.4rem; }
+
+/* ── LISTA ITEMS ── */
+.carrello-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.carrello-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 0.8rem;
+  background: #13132e;
+  border-radius: 10px;
+  border: 1px solid #1e1e4a;
+}
+
+.carrello-img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.carrello-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-nome {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #e0e0e0;
+  margin: 0 0 0.2rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-prezzo-unit {
+  font-size: 0.8rem;
+  color: #888;
+  margin: 0 0 0.5rem;
+}
+
+/* ── CONTROLLI QUANTITÀ ── */
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.qty-btn {
+  background: #1e1e4a;
+  border: 1px solid #3b3b7a;
+  color: #e0e0e0;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.qty-btn:hover { background: #2a2a6a; }
+
+.qty-value {
+  min-width: 22px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* ── DESTRA ITEM ── */
+.item-destra {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.item-subtotale {
+  font-weight: 700;
+  color: #a78bfa;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.btn-rimuovi {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0.2rem;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+.btn-rimuovi:hover { opacity: 1; }
+
+/* ── FOOTER CARRELLO ── */
+.carrello-footer {
+  padding: 1.2rem 1.5rem;
+  border-top: 1px solid #1e1e4a;
+  background: #0d0d2b;
+}
+
+.totale-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  color: #ccc;
+}
+
+.totale-importo {
+  font-size: 1.4rem;
+  color: #a78bfa;
+}
+
+.btn-finalizza {
+  width: 100%;
+  padding: 0.9rem;
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+.btn-finalizza:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+.btn-finalizza:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .carrello-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 100vw;
+    max-width: 400px;
+    z-index: 200;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.5);
+  }
+
+  .layout.with-carrello .prodotti-area {
+    display: none;
+  }
+}

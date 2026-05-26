@@ -59,13 +59,10 @@ export class Home implements OnInit {
    * Aggiunge il prodotto al carrello.
    */
   aggiungiAlCarrello(idProdotto: number): void {
-    console.log(`Aggiunto al carrello il prodotto con ID: ${idProdotto}`);
-    
-    // Chiamata al servizio Carrello (con il CarrelloService correttamente iniettato)
-    this.carrelloService.aggiungiProdotto(idProdotto, 1).subscribe({
-      next: () => alert('Prodotto aggiunto!'),
-      error: (err: any) => console.error('Errore carrello:', err)
-    });
+    const prodotto = this.prodottiDisponibili.find(p => p.idProdotto === idProdotto);
+    if (prodotto) {
+      this.carrelloService.aggiungi(prodotto);
+    }
   }
 
   // 5. Metodi Track (Correttamente posizionati fuori dal metodo)

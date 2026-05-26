@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../auth-service';
 import { RouterLink } from '@angular/router';
 @Component({
@@ -33,16 +34,22 @@ export class Registrazione {
     this.isLoading = true;
     const userData = this.registerForm.value;
 
-    this.authService.register(userData).subscribe({
+    this.authService.register({ ...userData, ruolo: 'CLIENTE' }).subscribe({
       next: (res) => {
         console.log('Registrazione riuscita', res);
         this.isLoading = false;
         // Dopo la registrazione porti l’utente al login
         this.router.navigate(['/login']);
       },
-      error: (err: any) => {
+      error: (err: HttpErrorResponse) => {
         console.error('Errore registrazione', err);
-        this.errorMessage = err?.error || 'Errore durante la registrazione';
+        if (err.error instanceof ProgressEvent) {
+          this.errorMessage = 'Errore di rete: impossibile raggiungere il server. Controlla il backend o CORS.';
+        } else {
+          this.errorMessage = typeof err.error === 'string'
+            ? err.error
+            : err.error?.message ?? 'Errore durante la registrazione';
+        }
         this.isLoading = false;
       }
     });

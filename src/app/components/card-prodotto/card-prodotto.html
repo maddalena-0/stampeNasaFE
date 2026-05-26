@@ -12,7 +12,7 @@
 
       <div class="azioni">
         @if (ruolo === 'CLIENTE') {
-          <button class="btn-ordina" (click)="ordinaProdotto(prodotto.idProdotto)">Ordina</button>
+          <button class="btn-ordina" (click)="ordinaProdotto(prodotto.idProdotto)">{{ btnLabel }}</button>
        
         }
         @if (ruolo === 'ADMIN') {

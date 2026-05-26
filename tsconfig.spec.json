@@ -2,7 +2,7 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "paths": {
-      "crypto": ["node_modules/crypto-browserify"]
+      "crypto": ["./node_modules/crypto-browserify"]
     },
     "outDir": "./out-tsc/spec",
     "types": [

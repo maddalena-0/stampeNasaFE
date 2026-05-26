@@ -20,9 +20,10 @@ export class AuthService {
 
   logout(): void {
     localStorage.removeItem('token');
+    localStorage.removeItem('role');
   }
-  register(userData: { nome: string; cognome: string; email: string; password: string }): Observable<any> {
-    return this.http.post(`${this.baseUrl}/registrazione`, userData);
+  register(userData: { nome: string; cognome: string; email: string; password: string; ruolo: string }): Observable<string> {
+    return this.http.post(`${this.baseUrl}/registrazione`, userData, { responseType: 'text' });
   }
   checkAdmin(email: string): Observable<any> {
     return this.http.get(`${this.baseUrl}/check-admin`, { params: { email } });
@@ -36,12 +37,14 @@ export class AuthService {
   }
   
   hasRole(role: string): boolean {
-    return this.getRole() === role;
+    const storedRole = this.getRole();
+    return storedRole ? storedRole.toUpperCase() === role?.toUpperCase() : false;
   }
   
   
 }
 export interface LoginResponse {
   token: string;
-  ruolo: 'ADMIN' | 'CLIENTE';
+  ruolo?: 'ADMIN' | 'CLIENTE';
+  role?: 'ADMIN' | 'CLIENTE';
 }
